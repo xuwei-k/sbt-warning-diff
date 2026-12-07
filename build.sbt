@@ -1,6 +1,6 @@
 import ReleaseTransformations.*
 
-def sbt1version = "1.13.1"
+def sbt1version = "1.13.2"
 def sbt2version = scala_version_from_sbt_version.ScalaVersionFromSbtVersion.sbtVersionFromProjectBuildProperties
 def Scala212 = scala_version_from_sbt_version.ScalaVersionFromSbtVersion(sbt1version)
 def Scala213 = "2.13.18"
