@@ -1,0 +1,17 @@
+[{
+  "message": "macro warn message",
+  "position": {
+    "line": 2,
+    "lineContent": "  def b: Int = A.a1",
+    "offset": 27,
+    "pointer": 17,
+    "pointerSpace": "                 ",
+    "sourcePath": "${BASE}/B.scala",
+    "startOffset": 25,
+    "endOffset": 29,
+    "startLine": 2,
+    "startColumn": 15,
+    "endLine": 2,
+    "endColumn": 19
+  }
+}]

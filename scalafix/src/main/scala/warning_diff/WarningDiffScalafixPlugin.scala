@@ -190,6 +190,7 @@ object WarningDiffScalafixPlugin extends AutoPlugin {
     WarningDiffPlugin.warningConfigs.flatMap { x =>
       Def.settings(
         (x / warnings) ++= {
+          val filter = (x / warningsFilter).value
           (ThisBuild / warningsScalafix).value
             .collect {
               case y if (y.projectId == thisProject.value.id) && (y.sbtConfig == x.id) =>
@@ -197,6 +198,7 @@ object WarningDiffScalafixPlugin extends AutoPlugin {
             }
             .flatten
             .filter(_.position.sourcePath.nonEmpty)
+            .filter(filter)
             .distinct
         }
       )
