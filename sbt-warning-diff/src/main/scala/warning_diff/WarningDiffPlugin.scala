@@ -18,6 +18,8 @@ object WarningDiffPlugin extends AutoPlugin {
     @transient
     val warnings = taskKey[Warnings]("")
     @transient
+    val warningsFilter = taskKey[Warning => Boolean]("")
+    @transient
     val warningsDiff = taskKey[WarningDiff]("")
     @transient
     val warningsAll = taskKey[Warnings]("")
@@ -53,6 +55,9 @@ object WarningDiffPlugin extends AutoPlugin {
 
   override def projectSettings: Seq[Def.Setting[?]] = warningConfigs.flatMap { x =>
     Def.settings(
+      (x / warningsFilter) := { value =>
+        !value.severity.contains("INFO")
+      },
       (x / warnings) := Def.uncached {
         val r = (x / compile / sbtCompilerReporterInternalKey).value
         val values = (x / compile).result.value.toEither match {
@@ -61,7 +66,8 @@ object WarningDiffPlugin extends AutoPlugin {
           case _ =>
             r.problems().toSeq
         }
-        values.map(Warning.fromSbt).toSeq.distinct
+        val filter = (x / warningsFilter).value
+        values.map(Warning.fromSbt).toSeq.filter(filter).distinct
       }
     )
   }
